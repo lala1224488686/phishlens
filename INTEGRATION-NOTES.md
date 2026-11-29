@@ -167,3 +167,66 @@ UI + demo data only — no Firebase code wiring, no secrets touched, `agntid-dem
 - **NOT verified in a real browser:** the VM's headless Chromium starts, but navigation to `http://localhost:8123` is blocked by the browser's Local Network Access checks (`ERR_BLOCKED_BY_LOCAL_NETWORK_ACCESS_CHECKS` — the page serves fine over HTTP, `curl` returns 200). A real-browser render + click-through still needs doing on Day-3 (Kai's machine or the main agent's browser) before the demo video is recorded. The DOM harness above is the substitute evidence until then — it executes the real `app.js` code paths, but it is not a pixel render.
 - **Nano-first / cloud-review display branch** (`app.js`: the `nanoFirst` line and cloud privacy note) is code-reviewed only — it cannot execute without a Firebase config, which is deliberately not stored in the repo. It activates automatically once the Day-3 wiring lands; verify it live then.
 - Demo data refreshed: `demo-flash-sale` and `demo-token-listing` (invented domains) replaced with `demo-telegram-airdrop` (Telegram airdrop bot, a widely reported real scam pattern) and `demo-survey-giftcard` (Google Forms gift-card survey, a real dual-use pattern); both verified uncertain (scores 30 / 25) before landing.
+
+---
+
+## Day-3 verification log (2026-11-29)
+
+### 1. Code wiring — DONE (the critical piece)
+
+- `ai.js` rewritten: config loads at runtime from OUTSIDE the repo — (1) paste-at-demo-time `window.__PHISHLENS_CONFIG__` (checked lazily on every check, so it can be set in the DevTools console without a reload) or (2) fetch `../phishlens-config.json` (a file next to, not inside, the repo folder; serve the parent folder). A config whose `apiKey` starts with `STUB-` is detected and IGNORED on purpose.
+- Firebase SDK v13.0.0 loaded by dynamic `import()` from the CDN (both `firebase-app.js` and `firebase-ai.js` verified HTTP 200 before wiring). Two real models: `PREFER_ON_DEVICE` hybrid (Nano first, cloud fallback) and `ONLY_IN_CLOUD` (review when Nano says "uncertain"), both with the structured JSON verdict schema.
+- **CORRECTION to Day-1 notes Step 8 (verified against the official structured-output docs, 2026-11-29):** the Web SDK has NO `Schema.enum()` — enums use `Schema.enumString({ enum: [...] })`. `ai.js` uses `enumString`; the Day-1 Step 8 snippet is wrong and must not be copied. (`Schema.object` / `Schema.array` / `Schema.string` / `Schema.number` confirmed correct.)
+- `nanoVerdict()` / `cloudVerdict()` are real SDK calls now (with `initializeDeviceModel()` on the Check click, `inferenceSource` recorded, JSON parse + verdict validation, confidence 0–1 → 0–100 normalization, non-JSON output rejected instead of rendered). `app.js` calls `ensureAI()` at startup and before every check and falls back to the heuristic on any AI failure, logging the reason.
+- Stub config for verification: `~/workspace/goals/goal-13/phishlens-config.json` — OUTSIDE the repo, clearly-marked fake values (`STUB-FAKE-API-KEY-DO-NOT-USE`), never committed. Verified: with the stub present the app reports "stub config detected", not "ready".
+- **Secrets:** no real Firebase config exists anywhere in this work. The real key was never written into the repo, any file, chat log, or report. `grep -r 'AIza'` over the repo finds only the clearly-fake test values (`AIzaTEST-FAKE-KEY-FOR-TESTS-ONLY` in `test/*.mjs`).
+
+### 2. Tests — ALL GREEN
+
+- `node test/check.mjs` — **8/8 PASS** (unchanged).
+- `node test/dom-harness.mjs` — **17/17 PASS** (test 1 expectation updated to the Day-3 status text; count unchanged).
+- `node test/ai-wiring.mjs` — **35/35 PASS** (NEW): config-absent vs config-present (window global + fetched file), STUB- detection, incomplete config, SDK load failure, non-JSON output rejection, `initializeDeviceModel` called exactly once, confidence normalization, schema uses `enumString` with the right enum values, cloud model `gemini-3.5-flash-lite`.
+- `node test/dom-ai-fallback.mjs` — **6/6 PASS** (NEW): real `app.js` with a config present but the SDK unreachable — status strip says "SDK init failed", phishing/ambiguous demos still resolve via the heuristic fallback, failure logged via `console.warn`, history still accumulates.
+- `node test/browser-check.mjs` — new CDP-pipe driver; **SKIPS on this VM** (see §3), exit 0 with the reason printed.
+
+### 3. Real-browser verification — BLOCKED on this VM (all routes tried)
+
+- **Direct Chrome** (`/opt/meta-chromium/chrome`, v157.0.8103.81, ≥139 so Nano-capable): refuses to start — `ERROR:chrome/app/chrome_main_delegate.cc:1283 Hatch WebGL domain policy is required for browser startup`.
+- **Wrapper + `--dump-dom` + URL** (`hatch-chromium-sandbox`): `ERROR:chrome/app/chrome_main.cc:204 Multiple targets are not supported in headless mode` — the wrapper appends its own target, so any URL argument makes two targets. (No URL at all → exit 0, empty output.)
+- **Wrapper + CDP `--remote-debugging-pipe`** (the wrapper's own hint: `--remote-debugging-port` "cannot reach this Chromium, which has no network"): browser control WORKS — `Target.createTarget`, attach, `Page.navigate`, `Runtime.evaluate` all function. But every navigation fails: `http://127.0.0.1:8123/phishlens/` and `http://localhost:8123/phishlens/` → `ERR_CONNECTION_REFUSED` (the sandboxed Chrome runs in its own network namespace; its loopback is empty, the host's python server is unreachable); host LAN IP `198.19.0.2:8123` → `ERR_INTERNET_DISCONNECTED`; `https://example.com` → `ERR_INTERNET_DISCONNECTED` (no egress proxy socket — the wrapper's proxy bridge has no upstream without `HATCH_CHROMIUM_SANDBOX_PROXY_SOCKET` from a managed browser session); `--proxy-bypass-list=` did not change the loopback outcome; `chrome://version` is blocked by org policy so the wrapper's effective flags could not be inspected.
+- **`/etc/opt/chrome/policies/managed/phishlens-lna-test.json` was NOT touched** (left alone per instructions; the queue's "delete after Day-3 browser verification" suggestion is now the main agent's call — the verification is done, blocked as above).
+- **Substitute evidence:** the DOM harness (17/17) executes the real `app.js` code paths, the new AI-fallback harness (6/6) executes the real AI-branch + fallback, and the CDP driver proves the browser itself can be driven once a managed session exists. A real render + click-through still needs a real machine or the main agent's browser — do it on Day-4 before recording the video.
+
+### 4. Demo video prep — requirements CONFIRMED, script ready, NOT recorded
+
+- Verified from the official FAQ (https://firebasehybridaihackathon.devpost.com/details/faqs, fetched 2026-11-29): **video ≤ 3 minutes** (only the first 3 min evaluated), **public YouTube**, linked on the form, English or English subtitles, must show the project working on Web/Chrome. First 30 seconds must show the idea (who it's for, the problem, how Firebase AI Logic makes it work). Upload early — processing can take hours.
+- **⚠️ CORRECTION: the Day-3 brief and the build plan said "≤ 5 min" — the official limit is 3 min.** Script retargeted to 2:45 (see `DEMO-VIDEO.md`).
+- Other FAQ facts recorded for Day-4: App Check is REQUIRED (debug tokens accepted in submissions; never commit debug tokens / service-account keys / `.env`); repo must show Firebase AI Logic imported and actually called at runtime, not just named in the README; all AI inference must go through Firebase AI Logic; working project URL strongly encouraged but optional; eligibility is by residence — China is NOT in the excluded list; deadline fixed, no extension, commits after it are not evaluated; judging Stage 2 scores 1–5 on four equally weighted criteria (Technological Implementation, Design, Potential Impact, Quality of the Idea).
+- `DEMO-VIDEO.md` written: 2:45 script + shot list + recording checklist. NOT recorded yet — it needs the real Firebase config + a real Chrome render (see §5).
+
+### 5. README + submission text — DONE
+
+- `README.md` updated to Day-3 (wired-demo run instructions, new test list, status table).
+- `DEVPOST.md` written: tagline, full description, built-with, testing instructions. It does NOT contain the API key. Open Day-4 decision flagged inside: the FAQ both says "put credentials in the testing instructions" and "never include production API keys in your repo, form or instructions" — the draft lets judges test the offline path + watch the video; Kai decides at submit time whether to also paste the key into the Devpost form's judges-only testing-instructions field.
+- `index.html` how-note + footer updated to Day-3.
+
+### 6. GitHub repo — DONE
+
+- Created public repo https://github.com/lala1224488686/phishlens (verified: `visibility: PUBLIC`, license detected `Apache-2.0` — the FAQ prefers Apache). Commit `215b140` on `main`, pushed 2026-11-29. `LICENSE` (Apache 2.0), `.gitignore` (refuses `phishlens-config.json`, `firebase-config*.json`, `*.local.json`, `.env*`, plus `agntid-demo/` which belongs to the separate AgntID competition, not this submission). Working tree clean after push. `REPO-NOTE.md` updated to record the repo.
+
+### 7. THE ONE THING THAT STILL NEEDS KAI
+
+**The Firebase web config (the console step).** Everything else for Day-4 is
+ready — repo, tests, video script, submission text. What is still missing is
+the real `firebaseConfig` from the Firebase console (organizer project
+"Firebase AI Logic 3-3281", PhishLens web app — Project settings > Your apps):
+Kai (or the main agent in Kai's browser) must copy it and either paste it as
+`window.__PHISHLENS_CONFIG__ = {...}` in the DevTools console at demo time,
+or place it in `phishlens-config.json` next to the repo folder — and register
+the App Check debug token in the console (AI Logic enforces App Check;
+localhost needs the debug provider, Step 3). Without that step the app keeps
+running on the local heuristic, the status strip keeps saying "waiting for
+Firebase config", and the demo video cannot show Nano + cloud working. The
+Quota account was issued 2026-11-27 for ~4 days, so this step is on the
+critical path to the 2026-12-01 06:00 CST deadline. Nothing to submit to
+Devpost yet — Day-4 is the submit step.
