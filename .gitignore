@@ -1,0 +1,16 @@
+# PhishLens — never commit Firebase config, keys, or local overrides.
+# The Firebase web config lives ONLY in the Firebase console and is loaded
+# at demo time (window.__PHISHLENS_CONFIG__ or ../phishlens-config.json,
+# a file outside this repo). Any file matching these patterns is refused.
+phishlens-config.json
+firebase-config.json
+firebase-config.*.json
+config.local.*
+*.local.json
+.env
+.env.*
+node_modules/
+.DS_Store
+# agntid-demo/ belongs to the separate AgntID competition, not the PhishLens
+# submission — it stays in the local folder but out of this repo.
+agntid-demo/

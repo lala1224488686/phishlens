@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PhishLens — Paste it. Know before you click.</title>
+<meta name="description" content="PhishLens screens suspicious links and messages for phishing in seconds. Gemini Nano on-device gives an instant, private first verdict for free; cloud Gemini reviews only ambiguous cases.">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <div class="brand">
+      <span class="logo" aria-hidden="true">◉</span>
+      <div>
+        <h1>PhishLens</h1>
+        <p class="tagline">Paste it. Know before you click.</p>
+      </div>
+    </div>
+    <p class="header-note">Built for #BuildHybridAI 2026 · Web / Chrome · Firebase AI Logic</p>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="intro">
+    <h2>Is this link or message a scam?</h2>
+    <p>Paste a suspicious link, SMS, email or chat message. PhishLens checks it in seconds and shows you the exact risky signals — so you can decide <em>before</em> you click.</p>
+    <div class="flow" aria-label="How PhishLens checks">
+      <div class="flow-step">
+        <span class="flow-num">1</span>
+        <div><strong>Paste it</strong><p>Link, SMS, email or chat message — whatever looks off.</p></div>
+      </div>
+      <div class="flow-arrow" aria-hidden="true">→</div>
+      <div class="flow-step highlight">
+        <span class="flow-num">2</span>
+        <div><strong>On-device first verdict <span class="pill good-pill">fast · private · free</span></strong><p>Gemini Nano in Chrome answers in milliseconds — the text never leaves your device and it costs nothing.</p></div>
+      </div>
+      <div class="flow-arrow" aria-hidden="true">→</div>
+      <div class="flow-step">
+        <span class="flow-num">3</span>
+        <div><strong>Cloud review — only when uncertain <span class="pill">cloud Gemini</span></strong><p>If the first verdict is “uncertain”, cloud Gemini takes a closer look and returns the full evidence and exact risky signals.</p></div>
+      </div>
+    </div>
+    <p class="how-note">Today the first verdict runs on the local heuristic stand-in (same flow, fully offline). Gemini Nano + cloud Gemini are enabled in the Firebase console and wired in code (Day-3) — the app activates them automatically once the Firebase config is loaded at demo time (never stored in the repo).</p>
+    <div id="engine-status" class="status-strip" aria-live="polite"></div>
+  </section>
+
+  <section class="checker" aria-label="Phishing checker">
+    <label for="input">Suspicious link or message</label>
+    <textarea id="input" rows="5" placeholder="Paste a link or message here — e.g. “Your parcel is held at customs. Pay $1.99 to release it: http://dhl-express-track.xyz/…”"></textarea>
+    <div class="actions">
+      <button id="check-btn" type="button" class="btn primary">Check</button>
+      <button id="clear-btn" type="button" class="btn ghost">Clear</button>
+      <span class="hint">Tip: Ctrl/⌘ + Enter also runs the check. The first verdict runs on your device — nothing leaves your browser.</span>
+    </div>
+  </section>
+
+  <section id="result" aria-live="polite"></section>
+
+  <section class="demos">
+    <h2>Try a demo example <span class="demo-badge">DEMO — realistic patterns, not real messages</span></h2>
+    <p class="section-sub">Each card is built from a documented public phishing pattern or a real site type. Click one to load it into the checker.</p>
+    <div id="demo-filters" class="demo-filters" role="group" aria-label="Filter demo examples"></div>
+    <div id="demo-grid" class="demo-grid"></div>
+  </section>
+
+  <section class="history">
+    <div class="history-head">
+      <h2>Your checks</h2>
+      <button id="clear-history-btn" type="button" class="btn ghost small" style="display:none">Clear history</button>
+    </div>
+    <p id="history-empty" class="muted">No checks yet — your history is stored only in this browser (localStorage).</p>
+    <ul id="history-list" class="history-list"></ul>
+  </section>
+
+  <section class="about">
+    <h2>Why hybrid?</h2>
+    <ul class="why-list">
+      <li><strong>Private:</strong> the first verdict runs on your device (Gemini Nano in Chrome). The text never has to leave your machine.</li>
+      <li><strong>Free &amp; instant:</strong> on-device checks cost nothing and work offline.</li>
+      <li><strong>Thorough when it matters:</strong> only the unclear cases go to cloud Gemini, which returns the evidence and the exact risky signals.</li>
+    </ul>
+    <p class="muted small">PhishLens is a demo built for the #BuildHybridAI 2026 hackathon. It is not a security guarantee — when in doubt, verify through the service's official app or website.</p>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <p>PhishLens · #BuildHybridAI 2026 · Best Web/Chrome App · Built with Firebase AI Logic (Hybrid Inference)</p>
+    <p class="muted small">Day-3: code wired (Firebase AI Logic SDK, Nano-first + cloud review); Gemini Nano + cloud Gemini enabled in the Firebase console (project fb-ailogic26vrt-3281). No key stored in the repo — the config loads at demo time. See README.md.</p>
+  </div>
+</footer>
+
+<script type="module" src="app.js"></script>
+</body>
+</html>
