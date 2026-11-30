@@ -80,15 +80,6 @@ No login or account needed — the app runs entirely in the browser.
    Nano-first, cloud-only-when-ambiguous. (The key is never committed to the
    repo; see README.md.)
 
-⚠️ **Day-4 decision for Kai (not decided yet):** the FAQ says "if testing
-needs a login, put credentials in the testing instructions" but also "never
-include production API keys … in your repo, form or instructions". The draft
-above does NOT include the key — judges test the offline path + watch the
-video for the live path. If Kai wants judges to be able to run the live path
-themselves, he can paste the Firebase web API key into the Devpost form's
-testing-instructions field at submit time (judges-only field, not the public
-repo). Decide on Day-4; do not put the key in this file or the repo either way.
-
 ## Built With (Devpost field)
 
 Firebase AI Logic, Gemini Nano, Gemini, Chrome Prompt API, JavaScript, HTML, CSS

@@ -208,16 +208,16 @@ export function getEngineStatus() {
   if (stubDetected) {
     return {
       configured: false,
-      local: "active — local heuristic stand-in (offline, no key)",
+      local: "active — local check (offline, no key)",
       nano: "stub config detected — replace it with the real Firebase console config",
-      cloud: "tested OK in console (Day-1) — stub config detected, real config needed",
+      cloud: "stub config detected — real Firebase config needed",
     };
   }
   return {
     configured: false,
-    local: "active — local heuristic stand-in (offline, no key)",
-    nano: "code wired (Day-3) — waiting for Firebase config",
-    cloud: "tested OK in console (Day-1) — code wired, waiting for config",
+    local: "active — local check (offline, no key)",
+    nano: "waiting for Firebase config (see README)",
+    cloud: "waiting for Firebase config (see README)",
   };
 }
 
@@ -400,6 +400,10 @@ export async function nanoVerdict(input, onProgress) {
   const verdict = parseVerdict(result.response.text(), "gemini-nano");
   // SDK v12.5.0+: tells you which engine actually answered.
   verdict.source = result.response.inferenceSource || "unknown";
+  // PREFER_ON_DEVICE silently falls back to cloud when Nano is unavailable
+  // or still downloading — relabel so the UI never claims a cloud verdict
+  // was on-device (Claude review Day-4, issue 3).
+  if (verdict.source === "IN_CLOUD") verdict.engine = "cloud-gemini";
   return verdict;
 }
 

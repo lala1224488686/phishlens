@@ -72,10 +72,10 @@ globalThis.localStorage = {
 await import("../app.js");
 const tick = () => new Promise((r) => setTimeout(r, 0));
 
-// 1. Status strip renders the Day-3 wiring state (code wired, no config).
+// 1. Status strip renders the wiring state (no config loaded yet).
 check("status strip shows wiring state",
-  els["#engine-status"].innerHTML.includes("code wired (Day-3) — waiting for Firebase config")
-  && els["#engine-status"].innerHTML.includes("tested OK in console"),
+  els["#engine-status"].innerHTML.includes("waiting for Firebase config")
+  && els["#engine-status"].innerHTML.includes("Local check:"),
   els["#engine-status"].innerHTML.replace(/<[^>]+>/g, " ").slice(0, 160));
 
 // 2. Demo grid + filter chips.

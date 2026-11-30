@@ -159,6 +159,19 @@ function restoreFetch() { globalThis.fetch = origFetch; }
   const cloud = await ai.cloudVerdict("https://github.com");
   check("window-config: cloudVerdict returns legitimate + IN_CLOUD",
     cloud.verdict === "legitimate" && cloud.engine === "cloud-gemini" && cloud.source === "IN_CLOUD");
+  // Regression (Claude review Day-4, issue 3): when PREFER_ON_DEVICE silently
+  // falls back to cloud, the verdict must be relabelled cloud-gemini, not
+  // presented as an on-device Nano verdict.
+  created[0].generateContent = async () => ({
+    response: {
+      text: () => JSON.stringify({ verdict: "phishing", confidence: 88, signals: [], advice: "Do not click." }),
+      inferenceSource: "IN_CLOUD",
+    },
+  });
+  const fellBack = await ai.nanoVerdict("https://paypa1-secure-login.com/verify");
+  check("window-config: nanoVerdict with IN_CLOUD source relabels engine to cloud-gemini",
+    fellBack.verdict === "phishing" && fellBack.engine === "cloud-gemini" && fellBack.source === "IN_CLOUD",
+    JSON.stringify(fellBack).slice(0, 120));
   clearWindow();
 }
 

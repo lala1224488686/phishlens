@@ -49,7 +49,7 @@ function verdictClass(v) {
 }
 
 function engineLabel(engine) {
-  if (engine === "local-heuristic") return "Local heuristic — stand-in until Gemini Nano + cloud Gemini are wired in";
+  if (engine === "local-heuristic") return "Local check — on-device heuristic, no key needed";
   if (engine === "gemini-nano") return "Gemini Nano (on-device) — private, instant, free";
   if (engine === "cloud-gemini") return "Cloud Gemini (Firebase AI Logic) — full evidence";
   return engine;
@@ -83,7 +83,7 @@ function renderResult(r, input, ms) {
     ? `<p class="privacy-note">Nothing left your browser — this verdict ran entirely on your device.</p>`
     : r.engine === "gemini-nano"
       ? `<p class="privacy-note">On-device verdict — the text never left your browser.</p>`
-      : `<p class="privacy-note">Cloud review — only this text was sent to cloud Gemini, because the on-device verdict was uncertain.</p>`;
+      : `<p class="privacy-note">Cloud review — this text was sent to cloud Gemini for the full evidence.</p>`;
 
   resultEl.innerHTML = `
     <article class="verdict-card ${cls}">
@@ -105,7 +105,7 @@ function renderResult(r, input, ms) {
         <h3>What to do</h3>
         <ul class="advice">${ADVICE[r.verdict].map((a) => `<li>${escapeHtml(a)}</li>`).join("")}</ul>
         ${privacyHtml}
-        ${r.engine === "local-heuristic" ? `<p class="standin-note">This is the local stand-in verdict. Gemini Nano gives the first verdict on-device and cloud Gemini reviews ambiguous cases with full evidence once the code wiring lands.</p>` : ""}
+        ${r.engine === "local-heuristic" ? `<p class="standin-note">This verdict came from the local on-device check. With the Firebase config loaded (see README), Gemini Nano gives the first verdict and cloud Gemini reviews ambiguous cases with full evidence.</p>` : ""}
       </div>
     </article>`;
   resultEl.scrollIntoView({ behavior: "smooth", block: "nearest" });
@@ -206,7 +206,7 @@ async function runCheck() {
         result = heuristicCheck(input);
       }
     } else {
-      // Day-2 stand-in: local heuristic only, no network, no key.
+      // No Firebase config loaded — use the local heuristic.
       result = heuristicCheck(input);
     }
     const ms = Math.max(1, Math.round(performance.now() - startedAt));

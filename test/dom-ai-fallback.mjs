@@ -96,8 +96,8 @@ phishingCard.click();
 await tick(50);
 check("fallback: phishing demo still -> 'Likely phishing'",
   els["#result"].innerHTML.includes("Likely phishing"));
-check("fallback: verdict card still shows the stand-in note",
-  els["#result"].innerHTML.includes("local stand-in verdict"));
+check("fallback: verdict card still shows the local-check note",
+  els["#result"].innerHTML.includes("local on-device check"));
 
 // 3. Ambiguous demo still -> Uncertain (the branch that would call cloud).
 const ambCard = els["#demo-grid"].querySelectorAll("[data-demo]").find((e) => e.dataset.demo === "demo-telegram-airdrop");

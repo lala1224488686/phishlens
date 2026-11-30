@@ -41,7 +41,7 @@
         <div><strong>Cloud review — only when uncertain <span class="pill">cloud Gemini</span></strong><p>If the first verdict is “uncertain”, cloud Gemini takes a closer look and returns the full evidence and exact risky signals.</p></div>
       </div>
     </div>
-    <p class="how-note">Today the first verdict runs on the local heuristic stand-in (same flow, fully offline). Gemini Nano + cloud Gemini are enabled in the Firebase console and wired in code (Day-3) — the app activates them automatically once the Firebase config is loaded at demo time (never stored in the repo).</p>
+    <p class="how-note">Gemini Nano gives an instant on-device verdict; cloud Gemini reviews only the unclear cases. The app also works offline — without a Firebase config it checks locally on your device. See README.md for the demo setup.</p>
     <div id="engine-status" class="status-strip" aria-live="polite"></div>
   </section>
 
@@ -87,7 +87,6 @@
 <footer class="site-footer">
   <div class="wrap">
     <p>PhishLens · #BuildHybridAI 2026 · Best Web/Chrome App · Built with Firebase AI Logic (Hybrid Inference)</p>
-    <p class="muted small">Day-3: code wired (Firebase AI Logic SDK, Nano-first + cloud review); Gemini Nano + cloud Gemini enabled in the Firebase console (project fb-ailogic26vrt-3281). No key stored in the repo — the config loads at demo time. See README.md.</p>
   </div>
 </footer>
 
