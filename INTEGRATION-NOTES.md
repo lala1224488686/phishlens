@@ -170,6 +170,65 @@ UI + demo data only — no Firebase code wiring, no secrets touched, `agntid-dem
 
 ---
 
+## Day-4 verification log (2026-11-30, submit day)
+
+### 1. Tests — ALL GREEN (re-run)
+
+- `node test/check.mjs` — **8/8 PASS** (unchanged).
+- `node test/dom-harness.mjs` — **17/17 PASS**.
+- `node test/ai-wiring.mjs` — **36/36 PASS** (was 35; +1 regression test for
+  the Claude-review engine-relabel fix, see §2).
+- `node test/dom-ai-fallback.mjs` — **6/6 PASS**.
+- `node test/browser-check.mjs` — **SKIPS on this VM** (same sandbox network
+  block as Day-3; unchanged).
+- GitHub repo in sync: local `main` == `origin/main` (`962bb22` at Day-4
+  start), working tree clean. No real keys in the repo (`grep AIza` finds
+  only the fake test values).
+
+### 2. Claude review (Kai's rule: ≥ 90 to submit) — 72 → 81, still FAIL
+
+- **First review** (claude-opus-5-5 via Sub2API, 2026-11-30 ~09:00): **72/100** —
+  Tech 3/5, Design 4/5, Impact 4/5, Idea 4/5. Full text in
+  `CLAUDE-REVIEW-DAY4.md`.
+- **Fixes applied from it** (commit `2e52970`): `nanoVerdict()` engine-relabel
+  bug fixed (IN_CLOUD → `cloud-gemini`, + regression test); build-diary text
+  removed from user-facing copy (index.html how-note + footer, ai.js status
+  strings, app.js labels/notes); DEVPOST.md decision block removed from the
+  submitted text; **GitHub Pages enabled** — live at
+  https://lala1224488686.github.io/phishlens/ (verified HTTP 200).
+- **Re-review** (same model, ~09:15): **81/100** — 4/5, 4/5, 4/5, 5/5. All
+  remaining fixable items then fixed too: test-count docs 35→36, ai.js/app.js
+  file-header diary text rewritten neutrally, DEVPOST.md DRAFT framing
+  removed, README repo-row icon fixed, Pages URL added to DEVPOST.md +
+  submit packet. Re-review estimates ~91 once the video exists.
+- **Two Claude claims checked and rebutted (verified, not assumed):**
+  `gemini-3.5-flash-lite` IS the documented default cloud model from SDK
+  v13.0.0 (official Firebase config-options doc + v13.0.0 release notes) —
+  no change. `systemInstruction` inside `inCloudParams` is NOT documented
+  for hybrid mode (only `model` + `generationConfig` are) — skipped, inline
+  prompt kept; adding an unverified param could break the live path.
+- **Still FAIL: the demo video does not exist and the live Firebase AI Logic
+  path has never run in a real browser.** Both need Kai's console step
+  (Firebase config + App Check debug token) + a real Chrome on a real
+  machine. Do NOT submit before the video is recorded.
+
+### 3. Demo video — NOT recorded (same blocker as Day-3)
+
+This VM cannot record a usable video: sandboxed Chrome cannot reach a local
+server and has no network egress. Recording needs Kai's steps in order —
+see `DEVPOST-SUBMIT-PACKET.md` §8–§9 (config → debug token → verify live
+path → record per `DEMO-VIDEO.md` 2:45 script → YouTube Public → paste link).
+
+### 4. Submission packet — READY TO PASTE, NOT SUBMITTED
+
+`DEVPOST-SUBMIT-PACKET.md` written: title, tagline, description, testing
+instructions, Built With, platform, repo, working URL, FAQ key decision
+(default: do NOT paste the key), and the exact 8 steps Kai must do to
+submit. Submission itself needs Kai's Devpost login (`lala1224488686`) —
+no login was attempted from this machine. **Not submitted.**
+
+---
+
 ## Day-3 verification log (2026-11-29)
 
 ### 1. Code wiring — DONE (the critical piece)

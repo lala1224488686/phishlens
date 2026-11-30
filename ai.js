@@ -1,14 +1,11 @@
 /**
  * PhishLens — AI integration points (Firebase AI Logic, Hybrid Inference)
  * ==========================================================================
- * STATUS (Day-3, 2026-11-29): CODE WIRED — CONFIG NOT STORED.
- * The Firebase side was done in the console on Day-1 (organizer project
- * "Firebase AI Logic 3-3281", fb-ailogic26vrt-3281; PhishLens web app
- * registered; Firebase AI Logic with the Gemini Developer API provider
- * enabled and tested OK; $0 spent). This file now contains the real
- * wiring: config is loaded at runtime from OUTSIDE the repo, the Firebase
- * SDK is loaded dynamically from the CDN, and nanoVerdict() /
- * cloudVerdict() make real SDK calls.
+ * This module wires the app to Firebase AI Logic: a hybrid model that
+ * prefers on-device Gemini Nano and falls back to cloud Gemini, plus a
+ * cloud-only model that reviews ambiguous cases. The Firebase web config
+ * is loaded at runtime from OUTSIDE the repo (see below) and is never
+ * stored in this repository.
  *
  * HARD RULE — the Firebase web API key / firebaseConfig value lives ONLY
  * in the Firebase console and must NEVER be written into this repo, any
@@ -30,15 +27,14 @@
  * (the file is outside the root) — that is expected; use path 1 then.
  *
  * SDK shapes below come from the official Firebase AI Logic docs
- * (hybrid quickstart + structured output), re-verified 2026-11-29:
+ * (hybrid quickstart + structured output):
  *   https://firebase.google.com/docs/ai-logic/hybrid/web/get-started
  *   https://firebase.google.com/docs/ai-logic/generate-structured-output
- * CORRECTION (Day-3): the Day-1 notes wrote Schema.enum([...]) — the
- * real Web SDK call is Schema.enumString({ enum: [...] }); see
- * buildVerdictSchema(). The Day-1 note is corrected in INTEGRATION-NOTES.
+ * Enum fields use Schema.enumString({ enum: [...] }) — the Web SDK has
+ * no Schema.enum(); see buildVerdictSchema().
  *
  * Until a real config is loaded, app.js keeps using the local heuristic
- * stand-in (heuristics.js) and this module reports `configured: false`.
+ * (heuristics.js) and this module reports `configured: false`.
  * If the AI path fails at runtime (bad key, no network, App Check not
  * set up — App Check is auto-enforced for AI Logic, localhost needs the
  * debug token registered in the console, see INTEGRATION-NOTES.md Step 3),

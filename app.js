@@ -1,10 +1,9 @@
 /**
  * PhishLens — UI wiring (app.js)
- * Flow today: paste text → local heuristic stand-in (heuristics.js) →
- * verdict card + signals + advice + history.
- * Flow after the Quota account lands: ai.js nanoVerdict() first, then
- * cloudVerdict() when ambiguous — the branch is already written below
- * and activates automatically once isAIConfigured() becomes true.
+ * Flow: paste text → Gemini Nano first verdict (ai.js) when a Firebase
+ * config is loaded, cloud Gemini review when Nano says "uncertain" →
+ * verdict card + signals + advice + history. Without a config, or when
+ * the AI path fails, the local heuristic (heuristics.js) answers instead.
  */
 import { heuristicCheck, VERDICT_LABELS } from "./heuristics.js";
 import { DEMO_EXAMPLES } from "./demo-data.js";
@@ -193,7 +192,7 @@ async function runCheck() {
     // outside the repo) and init the SDK if a config is present.
     await ensureAI();
     if (isAIConfigured()) {
-      // Real flow (activates once the Quota account is wired in):
+      // Real flow (activates once a Firebase config is loaded):
       // Nano first; cloud only when ambiguous.
       try {
         result = await nanoVerdict(input);

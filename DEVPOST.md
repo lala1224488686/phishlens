@@ -1,6 +1,6 @@
-# PhishLens — Devpost submission text (Day-3 draft, submit on Day-4)
+# PhishLens — Devpost submission text
 
-Project (DRAFT): https://devpost.com/software/phishlens-sp3zoq
+Project: https://devpost.com/software/phishlens-sp3zoq
 Hackathon: #BuildHybridAI 2026 — https://firebasehybridaihackathon.devpost.com
 Deadline: 2026-11-30 14:00 PT = 2026-12-01 06:00 CST. Submit early; the
 deadline is fixed and commits pushed after it will not be evaluated.
@@ -9,10 +9,10 @@ deadline is fixed and commits pushed after it will not be evaluated.
 
 - [ ] Platform selected: **Web (Chrome)**
 - [ ] Text description (below)
-- [ ] Public repo + open-source license: https://github.com/lala1224488686/phishlens
+- [x] Public repo + open-source license: https://github.com/lala1224488686/phishlens
       (Apache 2.0 — license file visible in the repo; the FAQ prefers Apache)
-- [ ] Demo video ≤ 3 min, public on YouTube, link on the form (record Day-4)
-- [ ] Working project URL (strongly encouraged, optional) — add if hosted by then
+- [ ] Demo video ≤ 3 min, public on YouTube, link on the form (record before submitting)
+- [x] Working project URL (strongly encouraged): https://lala1224488686.github.io/phishlens/
 - [ ] Name: Li Changkai — Devpost: https://devpost.com/lala1224488686
 
 ## Tagline

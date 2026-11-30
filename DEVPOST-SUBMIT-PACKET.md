@@ -5,11 +5,12 @@ Hackathon: #BuildHybridAI 2026 — https://firebasehybridaihackathon.devpost.com
 Deadline: **2026-12-01 06:00 CST** (2026-11-30 14:00 PT). Fixed, no extension.
 Submitter: Kai (Li Changkai), Devpost account `lala1224488686`.
 Repo (public, Apache 2.0): https://github.com/lala1224488686/phishlens — commit `962bb22`, working tree clean, in sync with `origin/main` (verified Day-4 08:52).
-Tests Day-4 re-run: check 8/8, dom-harness 17/17, ai-wiring 35/35, dom-ai-fallback 6/6 — all green. Browser check skips on this VM (sandbox network block, unchanged from Day-3).
+Tests Day-4 re-run: check 8/8, dom-harness 17/17, ai-wiring 36/36, dom-ai-fallback 6/6 — all green. Browser check skips on this VM (sandbox network block, unchanged from Day-3).
 
 > Status: **NOT SUBMITTED YET.** This packet is ready to paste. Submission itself
 > needs Kai's browser login (Devpost account `lala1224488686`) — see §5.
-> Claude review (§6) must be ≥90 before submitting; if it is below 90, fix first.
+> Claude review (§10) is 81/100 after fixes — still below 90 because the demo
+> video does not exist yet. Do not submit before the video is recorded.
 
 ## 1. Title
 
@@ -90,8 +91,10 @@ Firebase AI Logic, Gemini Nano, Gemini, Chrome Prompt API, JavaScript, HTML, CSS
 - **Demo video:** public YouTube link, ≤ 3 min — ⚠️ **NOT RECORDED YET**
   (see §8; needs Kai's Firebase config + App Check debug token + a real
   Chrome on a real machine).
-- **Working project URL:** leave blank unless hosted by submit time
-  (strongly encouraged but optional per FAQ).
+- **Working project URL:** https://lala1224488686.github.io/phishlens/
+  (GitHub Pages, enabled Day-4, verified HTTP 200 — serves the app; live
+  Nano + cloud path still needs the Firebase config at demo time, offline
+  path works as-is).
 - **Repository:** https://github.com/lala1224488686/phishlens
 - **License:** Apache 2.0 (LICENSE file in repo).
 
@@ -154,5 +157,20 @@ heuristic stand-in** — the video must show Nano + cloud working.
 
 ## 10. Claude review (Day-4)
 
-See `CLAUDE-REVIEW-DAY4.md` for the full review, score, and fixes applied.
-Do not submit before the score is ≥ 90.
+Full review, scores, and fix log: `CLAUDE-REVIEW-DAY4.md`.
+
+- **First review (claude-opus-5-5, 2026-11-30 ~09:00): 72/100 — FAIL.**
+  Sub-scores: Technological Implementation 3/5, Design 4/5, Potential
+  Impact 4/5, Quality of the Idea 4/5.
+- **Re-review after fixes (same model, 2026-11-30 ~09:15): 81/100 — FAIL.**
+  Sub-scores: 4/5, 4/5, 4/5, 5/5. All fixable items from both rounds were
+  then fixed (test-count docs 35→36, file-header diary text, DEVPOST.md
+  DRAFT framing, README repo-row icon, Pages URL added to the packet).
+- **Remaining blocker (cannot be fixed from this machine): the demo video
+  does not exist and the live Firebase AI Logic path has never run in a
+  real browser.** Both need Kai's Firebase config + App Check debug token
+  + a real Chrome on a real machine. The re-review estimates ~91 once the
+  video exists and all fixes are in — but without the video the submission
+  cannot reach 90, because a required Devpost field would be blank.
+- **Do not submit before the video is recorded and uploaded.** The packet
+  is otherwise ready to paste.
